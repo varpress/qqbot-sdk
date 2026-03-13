@@ -424,6 +424,9 @@ public class Outbound {
         if (mr != null) {
             r.setMessageId(mr.getId());
             r.setTimestamp(mr.getTimestamp());
+            if (mr.getExtInfo() != null && mr.getExtInfo().getRefIdx() != null) {
+                r.setRefIdx(mr.getExtInfo().getRefIdx());
+            }
         }
         return r;
     }
@@ -433,6 +436,13 @@ public class Outbound {
         if (m != null) {
             if (m.get("id") != null) r.setMessageId(m.get("id").toString());
             if (m.get("timestamp") != null) r.setTimestamp(m.get("timestamp"));
+            Object ext = m.get("ext_info");
+            if (ext instanceof Map) {
+                Object refIdx = ((Map<?, ?>) ext).get("ref_idx");
+                if (refIdx != null) {
+                    r.setRefIdx(refIdx.toString());
+                }
+            }
         }
         return r;
     }

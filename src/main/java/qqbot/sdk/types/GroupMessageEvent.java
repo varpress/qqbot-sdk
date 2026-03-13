@@ -17,6 +17,8 @@ public class GroupMessageEvent {
     @JsonProperty("group_openid")
     private String groupOpenid;
     private List<MessageAttachment> attachments;
+    @JsonProperty("message_scene")
+    private MessageScene messageScene;
 
     public static class GroupAuthor {
         private String id;
@@ -37,6 +39,31 @@ public class GroupMessageEvent {
 
         public void setMemberOpenid(String memberOpenid) {
             this.memberOpenid = memberOpenid;
+        }
+    }
+
+    public static class MessageScene {
+        private String source;
+        @JsonProperty("ext")
+        private java.util.List<String> ext;
+
+        public String getSource() {
+            return source;
+        }
+
+        public void setSource(String source) {
+            this.source = source;
+        }
+
+        /**
+         * 事件扩展字段数组，可能包含 ref_msg_idx=REFIDX_xxx、msg_idx=REFIDX_yyy 等引用索引信息。
+         */
+        public java.util.List<String> getExt() {
+            return ext;
+        }
+
+        public void setExt(java.util.List<String> ext) {
+            this.ext = ext;
         }
     }
 
@@ -94,5 +121,13 @@ public class GroupMessageEvent {
 
     public void setAttachments(List<MessageAttachment> attachments) {
         this.attachments = attachments;
+    }
+
+    public MessageScene getMessageScene() {
+        return messageScene;
+    }
+
+    public void setMessageScene(MessageScene messageScene) {
+        this.messageScene = messageScene;
     }
 }

@@ -52,17 +52,26 @@ public class InboundMessageEvent {
      * 附件 URL → 本地路径（下载成功后）。仅当启用附件下载时非空。
      */
     private final Map<String, String> attachmentLocalPaths;
+    /**
+     * 被引用消息的 REFIDX（ref_msg_idx=REFIDX_xxx）。
+     */
+    private final String refMsgIdx;
+    /**
+     * 当前消息自身的 REFIDX（msg_idx=REFIDX_xxx）。
+     */
+    private final String msgIdx;
 
     public InboundMessageEvent(String type, String senderId, String senderName, String content,
                                String messageId, String timestamp, String channelId, String guildId,
                                String groupOpenid, List<MessageAttachment> attachments) {
-        this(type, senderId, senderName, content, messageId, timestamp, channelId, guildId, groupOpenid, attachments, null, null);
+        this(type, senderId, senderName, content, messageId, timestamp, channelId, guildId, groupOpenid, attachments, null, null, null, null);
     }
 
     public InboundMessageEvent(String type, String senderId, String senderName, String content,
                                String messageId, String timestamp, String channelId, String guildId,
                                String groupOpenid, List<MessageAttachment> attachments,
-                               String optionalResolvedContent, Map<String, String> attachmentLocalPaths) {
+                               String optionalResolvedContent, Map<String, String> attachmentLocalPaths,
+                               String refMsgIdx, String msgIdx) {
         this.type = type;
         this.senderId = senderId;
         this.senderName = senderName;
@@ -75,6 +84,8 @@ public class InboundMessageEvent {
         this.attachments = attachments != null ? attachments : Collections.emptyList();
         this.optionalResolvedContent = optionalResolvedContent;
         this.attachmentLocalPaths = attachmentLocalPaths != null ? attachmentLocalPaths : Collections.emptyMap();
+        this.refMsgIdx = refMsgIdx;
+        this.msgIdx = msgIdx;
     }
 
     public String getType() {
@@ -135,5 +146,13 @@ public class InboundMessageEvent {
 
     public List<MessageAttachment> getAttachments() {
         return attachments;
+    }
+
+    public String getRefMsgIdx() {
+        return refMsgIdx;
+    }
+
+    public String getMsgIdx() {
+        return msgIdx;
     }
 }

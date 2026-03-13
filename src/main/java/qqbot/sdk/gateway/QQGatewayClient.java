@@ -318,7 +318,14 @@ public class QQGatewayClient extends WebSocketClient {
             if (openid == null) openid = ev.getAuthor().getId();
             KnownUsers.recordKnownUser(openid, "c2c", null, null, ctx.getAccount().getAccountId());
             String content = QQFaceTags.parseFaceTags(ev.getContent());
-            InboundMessageEvent event = new InboundMessageEvent("c2c", openid, null, content, ev.getId(), ev.getTimestamp(), null, null, null, ev.getAttachments());
+            String refMsgIdx = null;
+            String msgIdx = null;
+            if (ev.getMessageScene() != null && ev.getMessageScene().getExt() != null) {
+                RefIndices ri = parseRefIndices(ev.getMessageScene().getExt());
+                refMsgIdx = ri.refMsgIdx;
+                msgIdx = ri.msgIdx;
+            }
+            InboundMessageEvent event = new InboundMessageEvent("c2c", openid, null, content, ev.getId(), ev.getTimestamp(), null, null, null, ev.getAttachments(), null, null, refMsgIdx, msgIdx);
             enqueueOrDispatch(event);
         } catch (Exception e) {
             if (ctx.getLog() != null) ctx.getLog().error("[qqbot] C2C parse error: " + e.getMessage());
@@ -337,7 +344,14 @@ public class QQGatewayClient extends WebSocketClient {
                 KnownUsers.recordKnownUser(authorId, "c2c", username, null, ctx.getAccount().getAccountId());
             }
             String content = QQFaceTags.parseFaceTags(ev.getContent());
-            InboundMessageEvent event = new InboundMessageEvent("guild", authorId, username, content, ev.getId(), ev.getTimestamp(), ev.getChannelId(), ev.getGuildId(), null, ev.getAttachments());
+            String refMsgIdx = null;
+            String msgIdx = null;
+            if (ev.getMessageScene() != null && ev.getMessageScene().getExt() != null) {
+                RefIndices ri = parseRefIndices(ev.getMessageScene().getExt());
+                refMsgIdx = ri.refMsgIdx;
+                msgIdx = ri.msgIdx;
+            }
+            InboundMessageEvent event = new InboundMessageEvent("guild", authorId, username, content, ev.getId(), ev.getTimestamp(), ev.getChannelId(), ev.getGuildId(), null, ev.getAttachments(), null, null, refMsgIdx, msgIdx);
             enqueueOrDispatch(event);
         } catch (Exception e) {
             if (ctx.getLog() != null) ctx.getLog().error("[qqbot] Guild parse error: " + e.getMessage());
@@ -356,7 +370,14 @@ public class QQGatewayClient extends WebSocketClient {
                 KnownUsers.recordKnownUser(authorId, "c2c", username, null, ctx.getAccount().getAccountId());
             }
             String content = QQFaceTags.parseFaceTags(ev.getContent());
-            InboundMessageEvent event = new InboundMessageEvent("dm", authorId, username, content, ev.getId(), ev.getTimestamp(), null, ev.getGuildId(), null, ev.getAttachments());
+            String refMsgIdx = null;
+            String msgIdx = null;
+            if (ev.getMessageScene() != null && ev.getMessageScene().getExt() != null) {
+                RefIndices ri = parseRefIndices(ev.getMessageScene().getExt());
+                refMsgIdx = ri.refMsgIdx;
+                msgIdx = ri.msgIdx;
+            }
+            InboundMessageEvent event = new InboundMessageEvent("dm", authorId, username, content, ev.getId(), ev.getTimestamp(), null, ev.getGuildId(), null, ev.getAttachments(), null, null, refMsgIdx, msgIdx);
             enqueueOrDispatch(event);
         } catch (Exception e) {
             if (ctx.getLog() != null) ctx.getLog().error("[qqbot] Direct parse error: " + e.getMessage());
@@ -374,7 +395,14 @@ public class QQGatewayClient extends WebSocketClient {
                 KnownUsers.recordKnownUser(memberOpenid, "group", null, ev.getGroupOpenid(), ctx.getAccount().getAccountId());
             }
             String content = QQFaceTags.parseFaceTags(ev.getContent());
-            InboundMessageEvent event = new InboundMessageEvent("group", memberOpenid, null, content, ev.getId(), ev.getTimestamp(), null, null, ev.getGroupOpenid(), ev.getAttachments());
+            String refMsgIdx = null;
+            String msgIdx = null;
+            if (ev.getMessageScene() != null && ev.getMessageScene().getExt() != null) {
+                RefIndices ri = parseRefIndices(ev.getMessageScene().getExt());
+                refMsgIdx = ri.refMsgIdx;
+                msgIdx = ri.msgIdx;
+            }
+            InboundMessageEvent event = new InboundMessageEvent("group", memberOpenid, null, content, ev.getId(), ev.getTimestamp(), null, null, ev.getGroupOpenid(), ev.getAttachments(), null, null, refMsgIdx, msgIdx);
             enqueueOrDispatch(event);
         } catch (Exception e) {
             if (ctx.getLog() != null) ctx.getLog().error("[qqbot] Group parse error: " + e.getMessage());
@@ -404,6 +432,35 @@ public class QQGatewayClient extends WebSocketClient {
                 if (ctx.getLog() != null) ctx.getLog().error("[qqbot] Message handler error: " + e.getMessage());
             }
         }
+    }
+
+    private static final class RefIndices {
+        final String refMsgIdx;
+        final String msgIdx;
+
+        RefIndices(String refMsgIdx, String msgIdx) {
+            this.refMsgIdx = refMsgIdx;
+            this.msgIdx = msgIdx;
+        }
+    }
+
+    /**
+     * 从 message_scene.ext 数组中解析引用索引。
+     * ext 示例: ["", "ref_msg_idx=REFIDX_xxx", "msg_idx=REFIDX_yyy"]
+     */
+    private static RefIndices parseRefIndices(java.util.List<String> ext) {
+        if (ext == null || ext.isEmpty()) return new RefIndices(null, null);
+        String refMsgIdx = null;
+        String msgIdx = null;
+        for (String item : ext) {
+            if (item == null) continue;
+            if (item.startsWith("ref_msg_idx=")) {
+                refMsgIdx = item.substring("ref_msg_idx=".length());
+            } else if (item.startsWith("msg_idx=")) {
+                msgIdx = item.substring("msg_idx=".length());
+            }
+        }
+        return new RefIndices(refMsgIdx, msgIdx);
     }
 
     /**

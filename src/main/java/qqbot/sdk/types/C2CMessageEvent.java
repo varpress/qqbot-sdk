@@ -50,6 +50,8 @@ public class C2CMessageEvent {
 
     public static class MessageScene {
         private String source;
+        @JsonProperty("ext")
+        private java.util.List<String> ext;
 
         public String getSource() {
             return source;
@@ -57,6 +59,17 @@ public class C2CMessageEvent {
 
         public void setSource(String source) {
             this.source = source;
+        }
+
+        /**
+         * 事件扩展字段数组，可能包含 ref_msg_idx=REFIDX_xxx、msg_idx=REFIDX_yyy 等引用索引信息。
+         */
+        public java.util.List<String> getExt() {
+            return ext;
+        }
+
+        public void setExt(java.util.List<String> ext) {
+            this.ext = ext;
         }
     }
 
