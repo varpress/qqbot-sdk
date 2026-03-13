@@ -4,6 +4,9 @@
 
 从 `openclaw-qqbot` 抽取并改写的 **QQ Bot API Java SDK**，用于在 Java 应用中直接调用 QQ Bot 官方 API（鉴权、Gateway 连接、消息收发、富媒体、定时消息等），不依赖 OpenClaw 本体。
 
+[![JDK Version](https://img.shields.io/badge/JDK-21%2B-blue.svg)](https://www.oracle.com/java/technologies/downloads/)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Upstream](https://img.shields.io/badge/upstream-openclaw--qqbot-orange)](https://github.com/tencent-connect/openclaw-qqbot)
 </div>
 
 ---
