@@ -1,7 +1,5 @@
 package qqbot.sdk.utils.payload;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
-
 /**
  * 定时提醒载荷
  */

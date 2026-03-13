@@ -1,7 +1,5 @@
 package qqbot.sdk.types;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
-
 import java.util.List;
 
 /**
@@ -11,12 +9,10 @@ public class AudioFormatPolicy {
     /**
      * STT 模型直接支持的音频格式（入站：跳过 SILK→WAV 转换）
      */
-    @JsonProperty("sttDirectFormats")
     private List<String> sttDirectFormats;
     /**
      * QQ 平台支持直传的音频格式（出站：跳过→SILK 转换）
      */
-    @JsonProperty("uploadDirectFormats")
     private List<String> uploadDirectFormats;
 
     public List<String> getSttDirectFormats() {

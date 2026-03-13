@@ -115,7 +115,8 @@ public class GatewayMessageQueue {
                                 event.getType(), event.getSenderId(), event.getSenderName(), event.getRawContent(),
                                 event.getMessageId(), event.getTimestamp(), event.getChannelId(), event.getGuildId(),
                                 event.getGroupOpenid(), event.getAttachments(),
-                                processed.getResolvedContent(), processed.getAttachmentLocalPaths());
+                                processed.getResolvedContent(), processed.getAttachmentLocalPaths(),
+                                event.getRefMsgIdx(), event.getMsgIdx());
                     }
                     handler.onMessage(ctx, toDispatch);
                 } catch (Exception e) {

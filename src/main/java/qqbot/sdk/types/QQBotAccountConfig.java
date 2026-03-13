@@ -1,7 +1,5 @@
 package qqbot.sdk.types;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
-
 import java.util.List;
 
 /**
@@ -19,13 +17,9 @@ public class QQBotAccountConfig {
     private String dmPolicy;
     private List<String> allowFrom;
     private String systemPrompt;
-    @JsonProperty("imageServerBaseUrl")
     private String imageServerBaseUrl;
-    @JsonProperty("markdownSupport")
     private Boolean markdownSupport;
-    @JsonProperty("voiceDirectUploadFormats")
     private List<String> voiceDirectUploadFormats;
-    @JsonProperty("audioFormatPolicy")
     private AudioFormatPolicy audioFormatPolicy;
 
     public Boolean getEnabled() {

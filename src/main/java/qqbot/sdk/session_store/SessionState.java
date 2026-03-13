@@ -1,24 +1,15 @@
 package qqbot.sdk.session_store;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
-
 /**
  * WebSocket 会话持久化状态。保存 sessionId、lastSeq、intentLevelIndex 等，用于进程重启后通过 Resume 恢复连接。
  */
 public class SessionState {
-    @JsonProperty("sessionId")
     private String sessionId;
-    @JsonProperty("lastSeq")
     private Long lastSeq;
-    @JsonProperty("lastConnectedAt")
     private long lastConnectedAt;
-    @JsonProperty("intentLevelIndex")
     private int intentLevelIndex;
-    @JsonProperty("accountId")
     private String accountId;
-    @JsonProperty("savedAt")
     private long savedAt;
-    @JsonProperty("appId")
     private String appId;
 
     public String getSessionId() {

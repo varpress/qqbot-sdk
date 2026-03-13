@@ -1,7 +1,5 @@
 package qqbot.sdk.types;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
-
 /**
  * 解析后的 QQ Bot 账户。包含 accountId、appId、clientSecret、markdownSupport、systemPrompt、imageServerBaseUrl 等，供 API 与 Gateway 使用。
  */
@@ -16,9 +14,7 @@ public class ResolvedQQBotAccount {
      */
     private String secretSource;
     private String systemPrompt;
-    @JsonProperty("imageServerBaseUrl")
     private String imageServerBaseUrl;
-    @JsonProperty("markdownSupport")
     private boolean markdownSupport = true;
     private QQBotAccountConfig config;
 
