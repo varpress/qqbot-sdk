@@ -1,0 +1,98 @@
+package qqbot.sdk.types;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+import java.util.List;
+
+/**
+ * 群聊 AT 消息事件
+ */
+public class GroupMessageEvent {
+    private GroupAuthor author;
+    private String content;
+    private String id;
+    private String timestamp;
+    @JsonProperty("group_id")
+    private String groupId;
+    @JsonProperty("group_openid")
+    private String groupOpenid;
+    private List<MessageAttachment> attachments;
+
+    public static class GroupAuthor {
+        private String id;
+        @JsonProperty("member_openid")
+        private String memberOpenid;
+
+        public String getId() {
+            return id;
+        }
+
+        public void setId(String id) {
+            this.id = id;
+        }
+
+        public String getMemberOpenid() {
+            return memberOpenid;
+        }
+
+        public void setMemberOpenid(String memberOpenid) {
+            this.memberOpenid = memberOpenid;
+        }
+    }
+
+    public GroupAuthor getAuthor() {
+        return author;
+    }
+
+    public void setAuthor(GroupAuthor author) {
+        this.author = author;
+    }
+
+    public String getContent() {
+        return content;
+    }
+
+    public void setContent(String content) {
+        this.content = content;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public String getTimestamp() {
+        return timestamp;
+    }
+
+    public void setTimestamp(String timestamp) {
+        this.timestamp = timestamp;
+    }
+
+    public String getGroupId() {
+        return groupId;
+    }
+
+    public void setGroupId(String groupId) {
+        this.groupId = groupId;
+    }
+
+    public String getGroupOpenid() {
+        return groupOpenid;
+    }
+
+    public void setGroupOpenid(String groupOpenid) {
+        this.groupOpenid = groupOpenid;
+    }
+
+    public List<MessageAttachment> getAttachments() {
+        return attachments;
+    }
+
+    public void setAttachments(List<MessageAttachment> attachments) {
+        this.attachments = attachments;
+    }
+}
